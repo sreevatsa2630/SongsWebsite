@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+     <h1>ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಪ್ರಸನ್ನ</h1>
+  </header>
+
+  <div class="container">
+    <!-- Left Panel -->
+    <aside class="panel left">
+      <div>
+        <strong>Add New Song</strong>
+        <div class="form">
+          <input id="songName" type="text" placeholder="Song name (title)" />
+          <textarea id="songLyrics" placeholder="Paste lyrics here. Use double newline for paragraph break."></textarea>
+          <div class="actions">
+            <button id="saveBtn" class="btn">Save Song</button>
+            <button id="clearBtn" class="btn ghost">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="library-header">
+        <strong>Song Library</strong>
+        <div class="meta">Total: <span id="total">0</span></div>
+      </div>
+
+      <div class="library-search">
+        <input id="filter" type="text" placeholder="Search songs..." />
+        <button id="exportBtn" class="btn ghost">Export</button>
+      </div>
+
+      <div id="songList" class="list"></div>
+
+      <div class="library-footer">
+        <button id="importBtn" class="btn ghost">Import</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button id="deleteAll" class="btn ghost">Delete All</button>
+      </div>
+    </aside>
+
+    <!-- Right Panel -->
+    <main class="panel right">
+      <div class="controls">
+        <input id="searchMain" class="search" type="text" placeholder="Quick search in lyrics or title..." />
+        <label>Font <input id="fontSize" type="range" min="16" max="72" value="18" /></label>
+        <button id="fullscreen" class="btn fullscreenBtn">Fullscreen Lyrics</button>
+      </div>
+
+      <div id="viewer" class="viewer">
+        <div id="viewerHeader" class="viewer-header">
+          <div>
+            <h2 id="viewTitle">Select a song from the left</h2>
+            <div id="viewMeta" class="meta"></div>
+          </div>
+        </div>
+        <hr />
+        <div id="lyrics" class="lyrics"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Overlay -->
+  <div id="overlay">
+    <div class="overlay-controls">
+      <button id="overlayDec" class="btn ghost">A-</button>
+      <button id="overlayInc" class="btn ghost">A+</button>
+      <button id="overlayAuto" class="btn ghost">Auto Scroll</button>
+      <button id="overlayClose" class="btn">Close</button>
+    </div>
+    <div class="content">
+      <div id="overlayTitle" class="overlay-title"></div>
+      <div id="overlayLyrics" class="lyrics"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
